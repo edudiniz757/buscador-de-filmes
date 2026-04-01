@@ -5,18 +5,19 @@ const resultado = document.getElementById("resultado");
 botao.addEventListener("click", () => {
   const filme = input.value;
   buscarfilme(filme);
-  console.log(filme);
 });
 
 const ultimaBusca = localStorage.getItem("ultimaBusca");
 if (ultimaBusca) {
-  buscarfilme(ultimaBusca);
+  buscarfilme(ultimaBusca, true);
 }
 
-async function buscarfilme(filme) {
-  resultado.innerHTML = `<p>🔍 Buscando...</p>`;
-  botao.disabled = true;
-  botao.textContent = "Buscando...";
+async function buscarfilme(filme, silencioso = false) {
+  if (!silencioso) {
+    resultado.innerHTML = `<p>🔍 Buscando...</p>`;
+    botao.disabled = true;
+    botao.textContent = "Buscando...";
+  }
 
   const controller = new AbortController();
   const timer = setTimeout(() => {
